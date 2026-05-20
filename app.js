@@ -58,14 +58,21 @@ const app = (() => {
   }
 
   function bindDownloads() {
-    ui.downloadPdf.addEventListener('click', () => {
+    ui.downloadPdf.addEventListener('click', async () => {
       if (!state.resultDataUrl || !state.svgLayout) return;
       const { imgW, imgH, tabSpaceH } = state.svgLayout;
-      const pW = Math.round(imgW / 3);
-      const pH = Math.round((imgH + tabSpaceH) / 3);
+      const pW    = Math.round(imgW / 3);
+      const pH    = Math.round((imgH + tabSpaceH) / 3);
       const pTabH = Math.round(tabSpaceH / 3);
-      const doc = new jsPDF({ unit: 'px', format: [pW, pH], hotfixes: ['px_scaling'] });
-      doc.addImage(state.resultDataUrl, 'PNG', 0, pTabH, pW, Math.round(imgH / 3));
+      const pImgH = Math.round(imgH / 3);
+
+      const canvas = new OffscreenCanvas(pW, pImgH);
+      canvas.getContext('2d').drawImage(state.cachedImg, 0, 0, pW, pImgH);
+      const scaledUrl = await blobToDataUrl(await canvas.convertToBlob({ type: 'image/png' }));
+
+      const orientation = pW >= pH ? 'landscape' : 'portrait';
+      const doc = new jsPDF({ unit: 'px', format: [pW, pH], orientation });
+      doc.addImage(scaledUrl, 'PNG', 0, pTabH, pW, pImgH);
       doc.save('keychain.pdf');
     });
   }
