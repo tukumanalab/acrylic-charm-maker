@@ -131,13 +131,3 @@ npx serve .
 
 > `file://` での直接開示は ES Modules の制約により動作しません。必ず HTTP サーバー経由で起動してください。
 
----
-
-## 参考文献
-
-- Lorensen, W. E., & Cline, H. E. (1987). [Marching cubes: A high resolution 3D surface construction algorithm](https://dl.acm.org/doi/10.1145/37402.37422). *ACM SIGGRAPH Computer Graphics*, 21(4), 163–169.
-- Ramer, U. (1972). [An iterative procedure for the polygonal approximation of plane curves](https://www.sciencedirect.com/science/article/pii/S0146664X72800170). *Computer Graphics and Image Processing*, 1(3), 244–256.
-- Douglas, D. H., & Peucker, T. K. (1973). [Algorithms for the reduction of the number of points required to represent a digitized line or its caricature](https://cartographica.utpjournals.press/doi/10.3138/FM57-6770-U75U-7727). *Cartographica*, 10(2), 112–122.
-- Qin, X., Zhang, Z., Huang, C., Dehghan, M., Zaiane, O. R., & Jagersand, M. (2020). [U²-Net: Going deeper with nested U-structure for salient object detection](https://arxiv.org/abs/2005.09007). *Pattern Recognition*, 106, 107404.
-- MDN Web Docs: [OffscreenCanvas](https://developer.mozilla.org/ja/docs/Web/API/OffscreenCanvas)
-- web.dev: [Cross-Origin Isolation ガイド](https://web.dev/cross-origin-isolation-guide/)
