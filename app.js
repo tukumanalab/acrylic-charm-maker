@@ -282,7 +282,7 @@ const app = (() => {
     const LAPLACIAN_N  = 30;
     const RDP_EPS      = 6.0;
     const R_TAB        = 36;
-    const R_HOLE       = 12;
+    const R_HOLE       = 14;
     const NECK_W       = 8;
     const TAB_SPACE    = R_TAB + 60;
 
