@@ -59,20 +59,25 @@ const app = (() => {
 
   function bindDownloads() {
     ui.downloadPdf.addEventListener('click', async () => {
-      if (!state.resultDataUrl || !state.svgLayout) return;
-      const { imgW, imgH, tabSpaceH } = state.svgLayout;
-      const pW    = Math.round(imgW / 3);
-      const pH    = Math.round((imgH + tabSpaceH) / 3);
-      const pTabH = Math.round(tabSpaceH / 3);
-      const pImgH = Math.round(imgH / 3);
+      if (!state.resultDataUrl || !state.keychain) return;
+      const { imgW, imgH, TAB_SPACE, MARGIN, vbW, vbH } = state.keychain;
 
-      const canvas = new OffscreenCanvas(pW, pImgH);
-      canvas.getContext('2d').drawImage(state.cachedImg, 0, 0, pW, pImgH);
+      // SVG の viewBox と同じ座標系で PDF を生成（1/4 スケール、1px=0.75pt）
+      const K      = (72 / 96) / 4;
+      const pgW_pt = Math.round(vbW * K);
+      const pgH_pt = Math.round(vbH * K);
+      const imgX_pt = Math.round(MARGIN    * K);
+      const imgY_pt = Math.round(TAB_SPACE * K);
+      const imgW_pt = Math.round(imgW      * K);
+      const imgH_pt = Math.round(imgH      * K);
+
+      const canvas = new OffscreenCanvas(imgW_pt, imgH_pt);
+      canvas.getContext('2d').drawImage(state.cachedImg, 0, 0, imgW_pt, imgH_pt);
       const scaledUrl = await blobToDataUrl(await canvas.convertToBlob({ type: 'image/png' }));
 
-      const orientation = pW >= pH ? 'landscape' : 'portrait';
-      const doc = new jsPDF({ unit: 'px', format: [pW, pH], orientation });
-      doc.addImage(scaledUrl, 'PNG', 0, pTabH, pW, pImgH);
+      const orientation = pgW_pt >= pgH_pt ? 'landscape' : 'portrait';
+      const doc = new jsPDF({ unit: 'pt', format: [pgW_pt, pgH_pt], orientation });
+      doc.addImage(scaledUrl, 'PNG', imgX_pt, imgY_pt, imgW_pt, imgH_pt);
       doc.save('keychain.pdf');
     });
   }
@@ -447,8 +452,10 @@ width="${svgW}" height="${svgH}" viewBox="0 0 ${vbW} ${vbH}">
 <circle cx="${cx_}" cy="${cy_}" r="${R_HOLE}" fill="white" stroke="${CUT}" stroke-width="1.5"/>
 </svg>`;
 
+    const svgMmW = (svgW * 25.4 / 96).toFixed(2);
+    const svgMmH = (svgH * 25.4 / 96).toFixed(2);
     const svgDownload = `<svg xmlns="http://www.w3.org/2000/svg"
-width="${svgW}" height="${svgH}" viewBox="0 0 ${vbW} ${vbH}">
+width="${svgMmW}mm" height="${svgMmH}mm" viewBox="0 0 ${vbW} ${vbH}">
 <path d="${d}" fill="none" stroke="${CUT}" stroke-width="1.5"/>
 <circle cx="${cx_}" cy="${cy_}" r="${R_HOLE}" fill="none" stroke="${CUT}" stroke-width="1.5"/>
 </svg>`;
